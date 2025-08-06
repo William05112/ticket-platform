@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profilo Operatore - Ticket Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">Ticket Platform - Operatore</a>
+            <div class="navbar-nav ms-auto">
+                <a th:href="@{/operatore/dashboard}" class="btn btn-outline-light me-2">Dashboard</a>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-light">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Profilo Operatore</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Informazioni Personali</h5>
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td><strong>Nome:</strong></td>
+                                        <td th:text="${operatore.nome}"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Cognome:</strong></td>
+                                        <td th:text="${operatore.cognome}"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Email:</strong></td>
+                                        <td th:text="${operatore.email}"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Stato:</strong></td>
+                                        <td>
+                                            <span th:class="${'badge ' + 
+                                                (operatore.stato.name() == 'DISPONIBILE' ? 'bg-success' : 'bg-danger')}"
+                                                  th:text="${operatore.stato}">
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <h5>Gestione Disponibilità</h5>
+                                <p class="text-muted">Cambia il tuo stato di disponibilità per ricevere nuovi ticket.</p>
+                                
+                                <form th:action="@{/operatore/profilo/stato}" method="post">
+                                    <div class="mb-3">
+                                        <label for="nuovoStato" class="form-label">Stato Disponibilità</label>
+                                        <select class="form-select" id="nuovoStato" name="nuovoStato">
+                                            <option value="DISPONIBILE" th:selected="${operatore.stato.name() == 'DISPONIBILE'}">DISPONIBILE</option>
+                                            <option value="NON_DISPONIBILE" th:selected="${operatore.stato.name() == 'NON_DISPONIBILE'}">NON_DISPONIBILE</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Aggiorna Stato</button>
+                                </form>
+                                
+                                <div class="mt-3">
+                                    <div class="alert alert-info">
+                                        <strong>DISPONIBILE:</strong> Puoi ricevere nuovi ticket<br>
+                                        <strong>NON_DISPONIBILE:</strong> Non riceverai nuovi ticket
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="text-center">
+                            <a th:href="@{/operatore/dashboard}" class="btn btn-secondary">Torna alla Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
